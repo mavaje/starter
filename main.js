@@ -212,7 +212,7 @@ function dink(t) {
     if (t - last_dink < 30) return;
     let duration = Math.round(10 + 150 / velocity);
     duration = Math.min(Math.max(duration, 15), 30);
-    navigator.vibrate(duration);
+    navigator.vibrate?.(duration);
     last_dink = t;
 }
 
