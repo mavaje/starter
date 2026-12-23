@@ -15,6 +15,16 @@ body {
     flex-direction: column;
 }
 
+#version {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #3f3f3f;
+    padding: 2px 4px;
+    font-size: 8px;
+    font-family: monospace;
+}
+
 #header-container {
     display: flex;
     flex-direction: column;
