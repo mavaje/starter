@@ -112,16 +112,16 @@ let tick_dir = 0;
 function cycle() {
     window.requestAnimationFrame(t => {
         p ??= t;
-        const time = (t - p) / 1000;
+        const dt = (t - p) / 1000;
         p = t;
         if (clicked) {
             if (dragged) {
-                let delta = 10 * (angle_target - angle);
-                const d = Math.pow(0.01, time);
+                let delta = 20 * (angle_target - angle);
+                const d = Math.pow(0.01, dt);
                 velocity *= d;
                 velocity += delta * (1 - d);
             } else {
-                velocity *= Math.pow(0.25, time);
+                velocity *= Math.pow(0.25, dt);
             }
         } else {
             if (Math.abs(velocity) > 100) {
@@ -133,17 +133,17 @@ function cycle() {
                     landed_choice = null;
                 }
             }
-            velocity *= Math.pow(0.45, time);
+            velocity *= Math.pow(0.45, dt);
         }
 
         const last_angle = angle;
-        angle += velocity * time;
+        angle += velocity * dt;
 
         update();
 
         TICKER.removeAttribute('transform');
         const tick_angle = mod(angle, 360);
-        const tick_velocity = time * 50;
+        const tick_velocity = dt * 50;
         if ({1: true, 0: velocity > 0}[tick_dir]) {
             const tick_knock = (tick_angle + 13) % 15 - 12.2;
             if (tick_knock > 0) {
