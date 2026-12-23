@@ -47,6 +47,14 @@ svg {
     stroke-width: 2;
 }
 
+svg {
+    cursor: grab;
+}
+
+svg.dragging {
+    cursor: grabbing;
+}
+
 #choice-wheel {
     position: absolute;
     pointer-events: none;

@@ -2,9 +2,20 @@
 const CHOICES = [
     'The youngest player',
     'The oldest player',
+    'The tallest player',
+    'The shortest player',
+    'The player with the longest hair',
+    'The player with the shortest hair',
     'The player who spun the wheel',
-    'The last player to blink',
-    'The last player to breathe',
+    'The player who was most recently in a car',
+    'The player who was most recently in a plane',
+    'The player who was most recently in a boat',
+    'The player who was most recently in a tent',
+    'The player who was most recently in a tent',
+    'The player with the most siblings',
+    'The player with the most pets',
+    'The player who can go the longest without blinking',
+    'The player who can hold their breath the longest',
 ];
 
 for (let i = CHOICES.length - 1; i > 0; i--) {
@@ -92,6 +103,7 @@ function cycle() {
             velocity *= Math.pow(0.45, time);
         }
 
+        const last_angle = angle;
         angle += velocity * time;
 
         update();
@@ -104,6 +116,7 @@ function cycle() {
             if (tick_knock > 0) {
                 TICKER.setAttribute('transform', `rotate(${-19 * tick_knock})`);
                 velocity -= tick_velocity;
+                if (tick_dir === 0) dink();
                 tick_dir = 1;
             } else if (tick_knock < -2.8) {
                 tick_dir = 0;
@@ -113,12 +126,19 @@ function cycle() {
             if (tick_knock > 0) {
                 TICKER.setAttribute('transform', `rotate(${19 * tick_knock})`);
                 velocity += tick_velocity;
+                if (tick_dir === 0) dink();
                 tick_dir = -1;
             } else if (tick_knock < -2.8) {
                 tick_dir = 0;
             }
         } else {
             tick_dir = 0;
+        }
+
+        if (tick_dir === 0) {
+            if (Math.floor(angle / 15) !== Math.floor(last_angle / 15)) {
+                dink();
+            }
         }
 
         cycle();
@@ -150,6 +170,10 @@ function update() {
     }
 }
 
+function dink() {
+    navigator.vibrate(100);
+}
+
 WHEEL.addEventListener('click', () => {
     if (!dragged) {
         velocity += 200 * (1 + Math.random());
@@ -166,6 +190,7 @@ WHEEL.addEventListener('pointerdown', event => {
     dragged = false;
     angle_origin = angle_offset(event) - angle;
     angle_target = angle;
+    SVG.classList.add('dragging');
 });
 
 document.addEventListener('pointermove', event => {
@@ -175,5 +200,10 @@ document.addEventListener('pointermove', event => {
     }
 });
 
-document.addEventListener('pointerup', () => dragging = false);
-document.addEventListener('pointercancel', () => dragging = false);
+function let_go() {
+    dragging = false;
+    SVG.classList.remove('dragging');
+}
+
+document.addEventListener('pointerup', let_go);
+document.addEventListener('pointercancel', let_go);
