@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header-container">
+        <h1 id="header">
+            <span>The starting</span>
+            <span>player is...</span>
+        </h1>
+    </div>
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="-100 -100 200 200"
+        preserveAspectRatio="xMidYMax meet"
+    >
+        <g
+            id="wheel"
+            transform-origin="0 300"
+        >
+            <g id="segments"></g>
+            <g id="pins"></g>
+        </g>
+        <path
+            id="wheel-overlay"
+            d="M -500,-300 L -385,300 A 385,385 0 1 1 385,300 L 500,-300 Z"
+        />
+        <path
+            id="ticker"
+            d="M 0,-100 C 2.75,-100 5,-97.25 5,-95 5,-90 2,-75 0,-75 -2,-75 -5,-90 -5,-95 -5,-97.25 -2.75,-100 0,-100 Z M 0,-97 A 1,1 0 0 0 0,-93 1,1 0 0 0 0,-97"
+            transform-origin="0 -95"
+        />
+    </svg>
+    <div id="choice-wheel"></div>
+</body>
+<script src="main.js"></script>
+</html>

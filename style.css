@@ -1,0 +1,72 @@
+* {
+    user-select: none;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    background-color: black;
+    color: white;
+    font-family: sans-serif;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+}
+
+#header-container {
+    /*flex: 1;*/
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#header {
+    text-align: center;
+    margin: 32px 16px;
+}
+
+#header > span {
+    display: inline-block;
+}
+
+svg {
+    flex: 1;
+}
+
+#ticker {
+    fill: white;
+    stroke: #0000007f;
+    stroke-width: 2;
+}
+
+#wheel-overlay {
+    fill: black;
+    stroke: #0000007f;
+    stroke-width: 2;
+}
+
+#choice-wheel {
+    position: absolute;
+    pointer-events: none;
+}
+
+.choice {
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    transform-origin: 50% 100%;
+}
+
+.choice-text {
+    position: absolute;
+    left: 45%;
+    right: 45%;
+    top: 3%;
+    bottom: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
