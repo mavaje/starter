@@ -47,11 +47,11 @@ svg {
     stroke-width: 2;
 }
 
-svg {
+#wheel {
     cursor: grab;
 }
 
-svg.dragging {
+#wheel.dragging {
     cursor: grabbing;
 }
 
@@ -77,4 +77,5 @@ svg.dragging {
     align-items: center;
     justify-content: center;
     text-align: center;
+    font-size: 3vh;
 }
