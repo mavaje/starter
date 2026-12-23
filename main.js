@@ -95,11 +95,12 @@ function shuffle() {
 shuffle();
 
 function resize() {
-    SVG.setAttribute('preserveAspectRatio', `xMidYMax ${SVG.clientWidth < SVG.clientHeight ? 'slice' : 'meet'}`);
-    CHOICE_WHEEL.style.width = `${3.85 * SVG.clientHeight}px`;
-    CHOICE_WHEEL.style.height = `${3.85 * SVG.clientHeight}px`;
-    CHOICE_WHEEL.style.left = `${-(3.85 * SVG.clientHeight - SVG.clientWidth) / 2}px`;
-    CHOICE_WHEEL.style.bottom = `${-2.925 * SVG.clientHeight}px`;
+    const {width, height} = SVG.getBoundingClientRect();
+    SVG.setAttribute('preserveAspectRatio', `xMidYMax ${width < height ? 'slice' : 'meet'}`);
+    CHOICE_WHEEL.style.width = `${3.85 * height}px`;
+    CHOICE_WHEEL.style.height = `${3.85 * height}px`;
+    CHOICE_WHEEL.style.left = `${(width - 3.85 * height) / 2}px`;
+    CHOICE_WHEEL.style.bottom = `${-2.925 * height}px`;
     update();
 }
 
@@ -252,3 +253,5 @@ function let_go() {
 
 document.addEventListener('pointerup', let_go);
 document.addEventListener('pointercancel', let_go);
+
+document.addEventListener('touchstart', event => event.preventDefault(), {passive: false});
