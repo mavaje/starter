@@ -29,8 +29,8 @@ let AVAILABLE_CHOICES = [...CHOICES];
 const COLORS = [
     '#ff3f00',
     '#ff9f00',
-    '#6fbf00',
-    '#009fdf',
+    '#5fbf00',
+    '#007fff',
     '#7f00bf',
     '#df00bf',
 ];
