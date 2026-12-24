@@ -94,19 +94,6 @@ function shuffle() {
 
 shuffle();
 
-function resize() {
-    const {width, height} = SVG.getBoundingClientRect();
-    SVG.setAttribute('preserveAspectRatio', `xMidYMax ${width < height ? 'slice' : 'meet'}`);
-    CHOICE_WHEEL.style.width = `${3.85 * height}px`;
-    CHOICE_WHEEL.style.height = `${3.85 * height}px`;
-    CHOICE_WHEEL.style.left = `${(width - 3.85 * height) / 2}px`;
-    CHOICE_WHEEL.style.bottom = `${-2.925 * height}px`;
-    update();
-}
-
-resize();
-window.addEventListener('resize', resize);
-
 let p = null;
 let tick_dir = 0;
 function cycle() {
@@ -186,6 +173,13 @@ function cycle() {
 cycle();
 
 function update() {
+    const {width, height} = SVG.getBoundingClientRect();
+    SVG.setAttribute('preserveAspectRatio', `xMidYMax ${width < height ? 'slice' : 'meet'}`);
+    CHOICE_WHEEL.style.width = `${3.85 * height}px`;
+    CHOICE_WHEEL.style.height = `${3.85 * height}px`;
+    CHOICE_WHEEL.style.left = `${(width - 3.85 * height) / 2}px`;
+    CHOICE_WHEEL.style.bottom = `${-2.925 * height}px`;
+
     WHEEL.setAttribute('transform', `rotate(${angle % 360})`);
 
     CHOICE_WHEEL.innerText = '';
@@ -240,9 +234,9 @@ document.addEventListener('pointermove', event => {
     }
 });
 
-WHEEL.addEventListener('pointerup', () => {
+WHEEL.addEventListener('pointerup', event => {
     if (!dragged) {
-        velocity += 200 * (1 + Math.random());
+        velocity += (event.x < window.innerWidth / 2 ? -200 : 200) * (1 + Math.random());
     }
 });
 
