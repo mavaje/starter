@@ -17,10 +17,15 @@ const CHOICES = [
     'The one with the most pets',
     'The one with the most hats',
     'The one with the most colorful clothes',
+    'The one with the neatest handwriting',
+    'The one with the longest name',
+    'The one with the shortest name',
     'The one wearing the most jewelry',
     'The one with the cleanest room',
     'The one closest to home',
-    'The one farthest from home',
+    'The one furthest from home',
+    'The one born closest by',
+    'The one born furthest away',
     'The one who was last in a car',
     'The one who was last on a plane',
     'The one who was last on a boat',
@@ -48,6 +53,7 @@ const CHOICES = [
     'The one who states the largest number',
     'The one who chose the game',
     'The one who spun the wheel',
+    'The one who argues the strongest',
 ];
 
 let AVAILABLE_CHOICES = [...CHOICES];
@@ -223,7 +229,7 @@ function update() {
 
         const choice_text = document.createElement('h2');
         choice_text.classList.add('choice-text');
-        choice_text.innerText = AVAILABLE_CHOICES[c];
+        choice_text.innerHTML = AVAILABLE_CHOICES[c];
         choice.append(choice_text);
     }
 }
