@@ -1,17 +1,19 @@
 
 const CHOICES = [
-    'The youngest one',
-    'The oldest one',
-    'The tallest one',
-    'The shortest one',
-    'The most honest one',
-    'The most humble one',
+    'The youngest',
+    'The oldest',
+    'The tallest',
+    'The shortest',
+    'The most honest',
+    'The most humble',
+    'The best joke teller',
     'The one with the longest hair',
     'The one with the shortest hair',
     'The one with the longest beard',
     'The one with the longest eyelashes',
     'The one with the longest nails',
     'The one with the most freckles',
+    'The one with the biggest hands',
     'The one with the smelliest feet',
     'The one with the woolliest socks',
     'The one with the deepest voice',
@@ -25,13 +27,13 @@ const CHOICES = [
     'The one with the longest name',
     'The one with the shortest name',
     'The one with the coolest middle name',
-    'The one who tells the best jokes',
     'The one wearing the most jewelry',
     'The one with the cleanest room',
+    'The one with the most allergies',
     'The one closest to home',
     'The one furthest from home',
-    'The one born closest by',
-    'The one born furthest away',
+    'The one closest to their birthplace',
+    'The one furthest from their birthplace',
     'The one who was last in a car',
     'The one who was last on a plane',
     'The one who was last on a boat',
@@ -53,10 +55,11 @@ const CHOICES = [
     'The one who last touched grass',
     'The one who last touched their phone',
     'The one who last climbed a tree',
+    'The one who woke up earliest',
+    'The one who woke up latest',
     'The one who lasts the longest without blinking',
-    'The one who lasts the longest on one foot',
     'The one who holds their breath the longest',
-    'The one who states the largest number',
+    'The one who names the largest number',
     'The one who chose the game',
     'The one who spun the wheel',
     'The one who argues the strongest',
@@ -141,20 +144,20 @@ function cycle() {
         const dt = (t - p) / 1000;
         p = t;
         if (clicked) {
+            const d = Math.pow(0.01, dt);
+            velocity *= d;
             if (dragged) {
-                let delta = 20 * (angle_target - angle);
-                const d = Math.pow(0.01, dt);
-                velocity *= d;
+                const delta = (angle_target - angle) ** 3;
                 velocity += delta * (1 - d);
-            } else {
-                velocity *= Math.pow(0.1, dt);
             }
         } else {
             if (Math.abs(velocity) > 100) {
                 has_spun = true;
                 if (landed_choice !== null) {
                     AVAILABLE_CHOICES.splice(landed_choice, 1);
-                    if (AVAILABLE_CHOICES.length <= 3) AVAILABLE_CHOICES = [...CHOICES];
+                    if (AVAILABLE_CHOICES.length < 3) {
+                        AVAILABLE_CHOICES = [...CHOICES];
+                    }
                     shuffle();
                     landed_choice = null;
                 }
@@ -264,23 +267,25 @@ WHEEL.addEventListener('pointerdown', () => {
 
 document.addEventListener('pointermove', event => {
     if (clicked) {
+        const a = angle_offset(event);
         if (!dragged) {
-            angle_origin = angle_offset(event) - angle;
-            angle_target = angle;
+            angle_origin = a - angle;
             dragged = true;
         }
-        angle_target = angle_offset(event) - angle_origin;
+        angle_target = a - angle_origin;
     }
 });
 
 WHEEL.addEventListener('pointerup', event => {
     if (!dragged) {
-        velocity += (event.x < window.innerWidth / 2 ? -200 : 200) * (1 + Math.random());
+        const dir = event.x < window.innerWidth / 2 ? -1 : 1
+        velocity += dir * 20 * (10 + Math.random());
     }
 });
 
 function let_go() {
     clicked = false;
+    last_drag_t = null;
     WHEEL.classList.remove('dragging');
 }
 
