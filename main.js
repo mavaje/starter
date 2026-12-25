@@ -104,7 +104,7 @@ for (let i = 0; i < 24; i++) {
     pin.setAttribute('cx', '0');
     pin.setAttribute('cy', '-78');
     pin.setAttribute('r', '3');
-    pin.setAttribute('fill', 'black');
+    pin.setAttribute('fill', 'white');
     pin.setAttribute('stroke', '#0000007f');
     pin.setAttribute('stroke-width', '2');
     pin.setAttribute('transform-origin', '0 300');
