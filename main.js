@@ -4,10 +4,13 @@ const CHOICES = [
     'The oldest one',
     'The tallest one',
     'The shortest one',
+    'The most honest one',
+    'The most humble one',
     'The one with the longest hair',
     'The one with the shortest hair',
     'The one with the longest beard',
     'The one with the longest eyelashes',
+    'The one with the longest nails',
     'The one with the most freckles',
     'The one with the smelliest feet',
     'The one with the woolliest socks',
@@ -18,8 +21,11 @@ const CHOICES = [
     'The one with the most hats',
     'The one with the most colorful clothes',
     'The one with the neatest handwriting',
+    'The one with the smelliest farts',
     'The one with the longest name',
     'The one with the shortest name',
+    'The one with the coolest middle name',
+    'The one who tells the best jokes',
     'The one wearing the most jewelry',
     'The one with the cleanest room',
     'The one closest to home',
@@ -54,6 +60,7 @@ const CHOICES = [
     'The one who chose the game',
     'The one who spun the wheel',
     'The one who argues the strongest',
+    'Chuck Norris',
 ];
 
 let AVAILABLE_CHOICES = [...CHOICES];
