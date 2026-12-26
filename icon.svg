@@ -1,0 +1,11 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="-1 -1 2 2"
+>
+    <path fill="#ff3f00" d="M 0,0 L 0,-1 A 1,1 0 0 1 0.8660254037844387,-0.5"/>
+    <path fill="#ff9f00" d="M 0,0 L 0,-1 A 1,1 0 0 1 0.8660254037844387,-0.5" transform="rotate(60)"/>
+    <path fill="#5fbf00" d="M 0,0 L 0,-1 A 1,1 0 0 1 0.8660254037844387,-0.5" transform="rotate(120)"/>
+    <path fill="#009fff" d="M 0,0 L 0,-1 A 1,1 0 0 1 0.8660254037844387,-0.5" transform="rotate(180)"/>
+    <path fill="#5f1fff" d="M 0,0 L 0,-1 A 1,1 0 0 1 0.8660254037844387,-0.5" transform="rotate(240)"/>
+    <path fill="#bf00bf" d="M 0,0 L 0,-1 A 1,1 0 0 1 0.8660254037844387,-0.5" transform="rotate(300)"/>
+</svg>
