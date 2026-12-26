@@ -59,7 +59,7 @@ const CHOICES = [
     'The one who last saw a rainbow',
     'The one who last built a snowman',
     'The one who last threw a boomerang',
-    'The one who last took a photo',
+    'The one who last took a selfie',
     'The one who last got a haircut',
     'The one who last got an x-ray',
     'The most dehydrated',
