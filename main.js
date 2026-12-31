@@ -1,4 +1,3 @@
-
 const CHOICES = [
     'The youngest',
     'The oldest',
@@ -36,6 +35,7 @@ const CHOICES = [
     'The one closest to their birthplace',
     'The one furthest from their birthplace',
     'The one who was last in a car',
+    'The one who was last on a bus',
     'The one who was last on a plane',
     'The one who was last on a boat',
     'The one who was last on a train',
@@ -44,6 +44,9 @@ const CHOICES = [
     'The one who was last in the ocean',
     'The one who was last on a farm',
     'The one who was last at the beach',
+    'The one who was last at the park',
+    'The one who was last in a library',
+    'The one who was last in a museum',
     'The one who last went to the gym',
     'The one who last stayed in a hotel',
     'The one who last went swimming',
@@ -62,6 +65,8 @@ const CHOICES = [
     'The one who last took a selfie',
     'The one who last got a haircut',
     'The one who last got an x-ray',
+    'The one who last pulled an all-nighter',
+    'The one who last spoke',
     'The most dehydrated',
     'The one who last ate chocolate',
     'The one who last ate ice cream',
@@ -77,15 +82,15 @@ const CHOICES = [
     'The one who went to bed the earliest',
     'The one who went to bed the latest',
     'The one who has eaten the most exotic food',
+    'The one who can eat the spiciest food',
     'The one who lasts the longest without blinking',
     'The one who holds their breath the longest',
     'The one who names the largest number',
     'The one who knows the most digits of pi',
     'The one who chose the game',
     'The one who spun the wheel',
-    'The one who argues the strongest',
+    'The one who argues the strongest', // count = this line num
     'Chuck Norris',
-
 ];
 
 let AVAILABLE_CHOICES = [...CHOICES];
